@@ -1,0 +1,48 @@
+name: Multiple Jobs and variables with Matrix selection
+on: 
+  workfolw_dispatch:
+    inputs:
+      job_name:
+        description: 'Select the job'
+        required: true
+        type: choice
+        options:
+          - build
+      
+      os:
+        description: 'Select the Operating System'
+        required: true
+        type: choice
+        options:
+            - ubuntu-latest
+            - windows-latest
+            - macos-latest
+
+      node_version:
+        description: 'Select Node.js version'
+        required: true
+        type: choice
+        options:
+          - '18'
+          - '20'
+          - '22'
+
+  jobs:
+    build: 
+      name: Build Job
+      if: ${{ inputs.job_name =='build' }}
+
+      strategy: 
+          matrix:
+          os: ${{ fromJSON(format('["{0}"]', inputs.os)) }}
+          node_version: ${{ fromJSON(format('["[{0}]"]', input.node_version)) }}
+
+      runs-on: ${{ matric.os }}
+      
+      steps:
+          - name: Setup Node.js
+            uses: sctions/setup-node@v4
+            with:
+              node-version: ${{ matrix.node_version }}
+          - name: Print Node Version
+            run: node --version
