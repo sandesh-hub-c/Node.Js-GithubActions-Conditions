@@ -1,4 +1,4 @@
-name: Build Node Js
+name: Build Node Js with Self-hosted Runner
 on:
     push:
         branches:
