@@ -9,10 +9,11 @@ jobs:
             - name: install nodejs server on runner
               uses: actions/setup-node@v7
               with:
-                  node-version: 18  
+                  node-version: 18
+                  cache: npm
             - name: Install the dependencies
               run: npm ci 
-            - name: Execute the Test_cases
+            - name: Execute the Test cases
               run: npm test
               continue-on-error: true
             - name: build the code 
