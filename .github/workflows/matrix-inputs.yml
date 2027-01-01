@@ -1,6 +1,6 @@
 name: Multiple Jobs and variables with Matrix selection
 on: 
-  workfolw_dispatch:
+  workflow_dispatch:
     inputs:
       job_name:
         description: 'Select the job'
@@ -27,21 +27,21 @@ on:
           - '20'
           - '22'
 
-  jobs:
+jobs:
     build: 
       name: Build Job
       if: ${{ inputs.job_name =='build' }}
 
       strategy: 
-          matrix:
+        matrix:
           os: ${{ fromJSON(format('["{0}"]', inputs.os)) }}
-          node_version: ${{ fromJSON(format('["[{0}]"]', input.node_version)) }}
+          node_version: ${{ fromJSON(format('["{0}"]', inputs.node_version)) }}
 
-      runs-on: ${{ matric.os }}
+      runs-on: ${{ matrix.os }}
       
       steps:
           - name: Setup Node.js
-            uses: sctions/setup-node@v4
+            uses: actions/setup-node@v4
             with:
               node-version: ${{ matrix.node_version }}
           - name: Print Node Version
