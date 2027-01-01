@@ -20,5 +20,5 @@ jobs:
             - name: build the code 
               run: npm run build
             - name: Deploy code on server
-              run: echo "Deploying code on server
+              run: echo "Deploying code on server"
               
